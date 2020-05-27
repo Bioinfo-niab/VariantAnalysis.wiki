@@ -28,7 +28,6 @@
    vcftools --vcf final_OnlySNP.recode.vcf --min-alleles 2 --max-alleles 2 --recode --out final_biallelicSNP
 
 
-
 #### GENOTYPE VALUE FILTERING  
 ```
          --min-meanDP : Includes only sites with mean depth values (all included individuals) greater than/equal 
@@ -40,3 +39,10 @@
          --max-missing-count: Exclude sites with more than this number of missing genotypes over all individuals.
          --phased: Excludes all sites that contain unphased genotypes.
 ```
+8. Multiple filtering together: site level
+   vcftools --vcf DP100_JerseyKashmiri_finalSNP.vcf --out D100 --remove-filtered-all --max-missing-count 0  
+   --minDP 10 --minQ 10 --maxDP 1000 --maf 1.0 --recode --recode-INFO-all
+
+8. Multiple filtering together: genotype level
+   vcftools --vcf DP100_JerseyKashmiri_finalSNP.vcf --out D100 --remove-filtered-geno-all --max-missing-count 0  
+   --minDP 10 --minQ 10 --maxDP 1000 --maf 1.0 --recode --recode-INFO-all
