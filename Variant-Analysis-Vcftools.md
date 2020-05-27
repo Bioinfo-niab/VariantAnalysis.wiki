@@ -54,6 +54,7 @@
 1. Filtering For: Only Bi allelic SNP ( SNP of Bi alleleic nature)
    vcftools --vcf milk_gene_snps_filtered_12_sahiwal.vcf --remove-filtered-all --remove-indels 
    --recode --recode-INFO-all --min-alleles 2 --max-alleles 2  --out BiAllelicSNPs_only
+
    Results: After filtering, kept 1907548 out of a possible 2176045 Sites
 
 2. Filter For: SNP which called for all inidivuals 
