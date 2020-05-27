@@ -70,10 +70,18 @@ GL:Genotype Likelihood, log10-scaled likelihoods of the data given the called ge
    genotype generated from the reference and alternate alleles given the sample ploidy
 DP:Read Depth
 AD:Number of observation for each allele
-RO:Reference allele observation count
-AO:Alternate allele observation count
 QR:Sum of quality of the reference observations
 QA:Sum of quality of the alternate observations
+
+### Site level
+AC: Total number of alternate alleles in called genotypes
+AN: Total number of alleles in called genotypes
+AF: Estimated allele frequency in the range (0,1]
+NS: Number of samples
+RO:Reference allele observation count
+AO:Alternate allele observation count
+AB:Allele balance at heterozygous sites: a number between 0 and 1 representing the ratio of reads showing the reference allele to all reads, considering only reads from individuals called as heterozygous
+ABP: Allele balance probability at heterozygous sites: Phred-scaled upper-bounds estimate of the probability of observing the deviation between ABR and ABA given E(ABR/ABA) ~ 0.5, derived using Hoeffding's inequality"
 
 ```
 3.Filtered For: with less stringency
