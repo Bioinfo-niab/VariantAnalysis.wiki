@@ -40,9 +40,38 @@
          --phased: Excludes all sites that contain unphased genotypes.
 ```
 8. Multiple filtering together: site level
+
    vcftools --vcf DP100_JerseyKashmiri_finalSNP.vcf --out D100 --remove-filtered-all --max-missing-count 0  
    --minDP 10 --minQ 10 --maxDP 1000 --maf 1.0 --recode --recode-INFO-all
 
-8. Multiple filtering together: genotype level
+9. Multiple filtering together: genotype level
+
    vcftools --vcf DP100_JerseyKashmiri_finalSNP.vcf --out D100 --remove-filtered-geno-all --max-missing-count 0  
-   --minDP 10 --minQ 10 --maxDP 1000 --maf 1.0 --recode --recode-INFO-all
+   --minDP 30 --minQ 10 --maxDP 1000 --maf 1.0 --recode --recode-INFO-all
+
+
+### Example ####
+1. Filtering For: Only Bi allelic SNP ( SNP of Bi alleleic nature)
+   vcftools --vcf milk_gene_snps_filtered_12_sahiwal.vcf --remove-filtered-all --remove-indels 
+   --recode --recode-INFO-all --min-alleles 2 --max-alleles 2  --out BiAllelicSNPs_only
+   Results: After filtering, kept 1907548 out of a possible 2176045 Sites
+
+2. Filter For: SNP which called for all inidivuals 
+   vcftools --vcf BiAllelicSNPs_only.recode.vcf --remove-filtered-geno-all --recode --recode-INFO-all  
+    --max-missing-count 0 --min-meanDP 20 --minQ 10 --out BiAllelicSNPs_NOMissing
+
+   Results: After filtering, kept 956736 out of a possible 1907548 Sites
+
+```
+GT:Genotype
+GQ:Genotype Quality, the Phred-scaled marginal (or unconditional) probability of the called genotype
+GL:Genotype Likelihood, log10-scaled likelihoods of the data given the called genotype for each possible 
+   genotype generated from the reference and alternate alleles given the sample ploidy
+DP:Read Depth
+AD:Number of observation for each allele
+RO:Reference allele observation count
+AO:Alternate allele observation count
+QR:Sum of quality of the reference observations
+QA:Sum of quality of the alternate observations
+
+```
