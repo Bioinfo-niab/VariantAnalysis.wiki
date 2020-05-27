@@ -76,3 +76,22 @@ QR:Sum of quality of the reference observations
 QA:Sum of quality of the alternate observations
 
 ```
+3.Filtered For: with less stringency
+    only keep variants that have been successfully genotyped in 50% of individuals, 
+    minimum quality score of 20, i.e. --minQ 20
+    minor allele count of 3,  i.e. --mac 3
+    minimum depth for a genotype call (minimum mean depth) i.e. --minDP 3
+
+    vcftools --vcf BiAllelicSNPs_only.recode.vcf --remove-filtered-geno-all --recode --recode-INFO-all 
+    --max-missing 0.5 --mac 3 --minQ 20 --minDP 3 --out BiAllelicSNPs_50Missing
+
+4. Filter For: to get rid of individuals that did not sequence well. We can do this by assessing individual levels of missing data.
+
+vcftools --vcf raw.g5mac3dp3.recode.vcf --missing-indv >out.imiss
+cat out.imiss (5 column: Fifth column : Fmissing)
+mawk '!/IN/' out.imiss | cut -f5 > totalmissing
+mawk '$5 > 0.5' out.imiss | cut -f1 > lowDP.indv
+
+###To remove low DP individual form list 
+vcftools --vcf raw.g5mac3dp3.recode.vcf --remove lowDP.indv --recode --recode-INFO-all --out raw.g5mac3dplm
+http://www.ddocent.com/filtering/
