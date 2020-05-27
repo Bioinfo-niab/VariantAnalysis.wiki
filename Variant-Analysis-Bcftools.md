@@ -64,3 +64,6 @@ $ bcftools query -f'[%POS %SAMPLE %DP\n]\n' -i'FMT/DP=19 || FMT/DP="."' test/vie
 3162007 A .
 3162007 B .
 
+
+
+https://samtools.github.io/bcftools/howtos/filtering.html
