@@ -19,7 +19,11 @@ Command:&nbsp; **java -jar /usr/local/bin/picard.jar ValidateSamFile I=Input.sam
 Tools:&nbsp; hisat2 and Samtools <br />
 Input:&nbsp; fastq files and Reference Genome <br />
 Output:&nbsp; aligned_reads.sam <br />
-Command:&nbsp; **hisat2 -f -x referenceGenome_indexed -1 reads_R1.fq -2 reads_R2.fq -S aligned.sam| samtools view -bS aligned.sam > aligned.bam** 
+
+```
+Command:&nbsp; 
+hisat2 -f -x referenceGenome_indexed -1 reads_R1.fq -2 reads_R2.fq -S aligned.sam| samtools view -bS aligned.sam > aligned.bam** 
+```
 
 ### Step3&nbsp; **AddOrReplaceReadGroups** <br />
 Tool:&nbsp; Picard <br />
