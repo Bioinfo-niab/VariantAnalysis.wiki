@@ -13,16 +13,17 @@
 Tool   : Picard <br />
 Input  : Sam or Bam file <br />
 Output:&nbsp; Sam or Bam file <br />
-Command:&nbsp; **java -jar /usr/local/bin/picard.jar ValidateSamFile I=Input.sam MODE=SUMMARY**
-
+```
+Command: java -jar /usr/local/bin/picard.jar ValidateSamFile I=Input.sam MODE=SUMMARY
+```
 ### Step2&nbsp; **Alignment – Map to Reference** <br />
 Tools:&nbsp; hisat2 and Samtools <br />
 Input:&nbsp; fastq files and Reference Genome <br />
 Output:&nbsp; aligned_reads.sam <br />
 
 ```
-Command:&nbsp; 
-hisat2 -f -x referenceGenome_indexed -1 reads_R1.fq -2 reads_R2.fq -S aligned.sam| samtools view -bS aligned.sam > aligned.bam** 
+Command: 
+hisat2 -f -x referenceGenome_indexed -1 reads_R1.fq -2 reads_R2.fq -S aligned.sam| samtools view -bS aligned.sam > aligned.bam 
 ```
 
 ### Step3&nbsp; **AddOrReplaceReadGroups** <br />
