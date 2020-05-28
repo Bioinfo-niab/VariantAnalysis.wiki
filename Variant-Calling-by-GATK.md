@@ -1,4 +1,4 @@
-                                        # RNAseq short variant discovery
+# RNAseq short variant discovery
 ## **Full List of Tools**:
 * hisat2
 * GATK4
