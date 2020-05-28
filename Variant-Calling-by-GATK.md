@@ -9,7 +9,7 @@
 
 
 ## **Main Steps**:
-### Step1     **Validate Sam or Bam files** <br />
+### Step1 &nbsp; **Validate Sam or Bam files** <br />
 Tool:         Picard <br />
 Input:        Sam or Bam file <br />
 Output:       Sam or Bam file <br />
