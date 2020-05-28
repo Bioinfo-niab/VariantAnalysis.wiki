@@ -52,14 +52,13 @@ Output:&nbsp; ReferenceGenome.fa <br />
 ```
 Command:
 samtools faidx ReferenceGenome.fasta
+
 ```
 ### Step6&nbsp; **MarkDuplicates** <br />
 Tools:&nbsp; GATK4 MarkDuplicates <br />
 Input:&nbsp; .bam file <br />
 Output:&nbsp; marked_duplicates.bam, marked_dup_metrics.txt <br />
-
 ```
-
 Command:
 java -jar /usr/local/bin/picard.jar MarkDuplicates I=input.bam O=marked_duplicates.bam M=marked_dup_metrics.txt
 ```
