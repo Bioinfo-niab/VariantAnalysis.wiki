@@ -14,7 +14,8 @@ Tool   : Picard <br />
 Input  : Sam or Bam file <br />
 Output:&nbsp; Sam or Bam file <br />
 ```
-Command: java -jar /usr/local/bin/picard.jar ValidateSamFile I=Input.sam MODE=SUMMARY
+Command: 
+java -jar /usr/local/bin/picard.jar ValidateSamFile I=Input.sam MODE=SUMMARY
 ```
 ### Step2&nbsp; **Alignment – Map to Reference** <br />
 Tools:&nbsp; hisat2 and Samtools <br />
