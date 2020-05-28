@@ -18,9 +18,9 @@ Command:
 java -jar /usr/local/bin/picard.jar ValidateSamFile I=Input.sam MODE=SUMMARY
 ```
 ### Step2&nbsp; **Alignment – Map to Reference** <br />
-Tools:&nbsp; hisat2 and Samtools <br />
-Input:&nbsp; fastq files and Reference Genome <br />
-Output:&nbsp; aligned_reads.sam <br />
+Tools :&nbsp; hisat2 and Samtools <br />
+Input :&nbsp; fastq files and Reference Genome <br />
+Output :&nbsp; aligned_reads.sam <br />
 
 ```
 Command: 
@@ -28,9 +28,9 @@ hisat2 -f -x referenceGenome_indexed -1 reads_R1.fq -2 reads_R2.fq -S aligned.sa
 ```
 
 ### Step3&nbsp; **AddOrReplaceReadGroups** <br />
-Tool:&nbsp; Picard <br />
-Input:&nbsp; .bam file <br />
-Output:&nbsp; .bam file <br />
+Tool :&nbsp; Picard <br />
+Input :&nbsp; .bam file <br />
+Output :&nbsp; .bam file <br />
 ```
 Command:
 java -jar /usr/local/bin/picard.jar AddOrReplaceReadGroups I=input.bam O=output.bam RGID=4 RGLB=lib1 RGPL=illumina RGPU=unit1 RGSM=20
@@ -44,44 +44,48 @@ RGSM=Read-Group sample name
 ###Note:&nbsp; If .bam file without read groups in the header, so I am trying to correct this by using picard tools AddOrReplaceReadGroups.
 
 ### Step4&nbsp; **Prepare a genome fasta file to use as reference** <br />
-Tool:&nbsp; Picard <br />
-Input:&nbsp; ReferenceGenome.fasta <br />
-Output:&nbsp; ReferenceGenome.dict <br />
+Tool :&nbsp; Picard <br />
+Input :&nbsp; ReferenceGenome.fasta <br />
+Output :&nbsp; ReferenceGenome.dict <br />
 ```
 Command:
 java -jar /usr/local/bin/picard.jar CreateSequenceDictionary R=ReferenceGenome.fasta O=ReferenceGenome.dict
 ```
 ### Step5&nbsp; **Creating fasta index file** <br />
-Tool:&nbsp; Samtools <br />
-Input:&nbsp; ReferenceGenome.fasta <br />
-Output:&nbsp; ReferenceGenome.fa <br />
+Tool :&nbsp; Samtools <br />
+Input :&nbsp; ReferenceGenome.fasta <br />
+Output :&nbsp; ReferenceGenome.fa <br />
 ```
 Command:
 samtools faidx ReferenceGenome.fasta
 
 ```
 ### Step6&nbsp; **MarkDuplicates** <br />
-Tools:&nbsp; GATK4 MarkDuplicates <br />
-Input:&nbsp; .bam file <br />
-Output:&nbsp; marked_duplicates.bam, marked_dup_metrics.txt <br />
+Tools :&nbsp; GATK4 MarkDuplicates <br />
+Input :&nbsp; .bam file <br />
+Output :&nbsp; marked_duplicates.bam, marked_dup_metrics.txt <br />
 ```
 Command:
 java -jar /usr/local/bin/picard.jar MarkDuplicates I=input.bam O=marked_duplicates.bam M=marked_dup_metrics.txt
 
 ```
 ### Step6&nbsp; **BuildBamIndex**  <br /> 
-Tool:&nbsp; Picard <br />
-Input:&nbsp; marked_duplicates.bam <br />
-Output:&nbsp; marked_duplicates.bai <br />
+Tool :&nbsp; Picard <br />
+Input :&nbsp; marked_duplicates.bam <br />
+Output :&nbsp; marked_duplicates.bai <br />
+***
+
+***
+
 ```
 Command:
 java "Xmx16G"-jar /usr/local/bin/picard.jar BuildBamIndex I=marked_duplicates.bam
 ```
 
 ### Step7&nbsp; **HaplotypeCaller** <br />
-Tool:&nbsp; GATK4 <br />
-Input:&nbsp; marked_duplicates.bam, ReferenceGenome.fa <br />
-Output:&nbsp; marked_duplicates.g.vcf.gz, marked_duplicates.g.vcf.gz.tbi  <br />
+Tool :&nbsp; GATK4 <br />
+Input :&nbsp; marked_duplicates.bam, ReferenceGenome.fa <br />
+Output :&nbsp; marked_duplicates.g.vcf.gz, marked_duplicates.g.vcf.gz.tbi  <br />
 ```
 Command:
 gatk --java-options -Xmx64G HaplotypeCaller -R ReferenceGenome.fa -I marked_duplicates.bam -O marked_duplicates.g.vcf.gz -G StandardAnnotation -ERC GVCF -G AS_StandardAnnotation
@@ -91,8 +95,8 @@ ERC=Mode for emitting reference confidence scores (For Mutect2, this is a BETA f
 ```
 
 ### Step7&nbsp; **Merged multiple samples** <br />
-Tool:&nbsp; GATK4 <br />
-Input:&nbsp; marked_duplicates.g.vcf.gz, ReferenceGenome.fa <br />
+Tool :&nbsp; GATK4 <br />
+Input :&nbsp; marked_duplicates.g.vcf.gz, ReferenceGenome.fa <br />
 Output:&nbsp; merged.g.vcf.gz, merged.g.vcf.gz.tbi  <br />
 ```
 
@@ -100,8 +104,8 @@ Command:
 gatk CombineGVCFs -R ReferenceGenome.fa  --variant marked_duplicates.g.vcf.gz --variant marked_duplicates.g.vcf.gz -O merged.g.vcf.gz
 ```
 ### Step8&nbsp; **GenotypeGVCFs for variants calling** <br />
-Input:&nbsp; ReferenceGenome.fa, merged.g.vcf.gz<br />
-Output:&nbsp; merged.vcf.gz <br />
+Input :&nbsp; ReferenceGenome.fa, merged.g.vcf.gz<br />
+Output :&nbsp; merged.vcf.gz <br />
 ```
 
 Command:
@@ -109,18 +113,18 @@ gatk --java-options -Xmx64g GenotypeGVCFs -R ReferenceGenome.fa -V merged.g.vcf.
 V=A VCF file containing variants
 ```
 ### Step9&nbsp; **Selectvariants for SNPs selection** <br />
-Tool:&nbsp; GATK4 <br />
-Input:&nbsp; merged.vcf.gz <br />
-Output:&nbsp; merged_SNPs.vcf.gz, merged_SNPs.vcf.gz.idx <br />
+Tool :&nbsp; GATK4 <br />
+Input :&nbsp; merged.vcf.gz <br />
+Output :&nbsp; merged_SNPs.vcf.gz, merged_SNPs.vcf.gz.idx <br />
 ```
 
 Command:
 gatk --java-options -Xmx16g SelectVariants -V merged.vcf.gz  -select-type SNP -O merged_SNPs.vcf.gz
 ```
 ### Step10&nbsp; **Variantfiltration** <br />
-Tool:&nbsp; GATK4 <br />
-Input:&nbsp; merged_SNPs.vcf.gz  <br />
-Output:&nbsp; merged_SNP_filtered.vcf, merged_SNP_filtered.vcf.idx  <br />
+Tool :&nbsp; GATK4 <br />
+Input :&nbsp; merged_SNPs.vcf.gz  <br />
+Output :&nbsp; merged_SNP_filtered.vcf, merged_SNP_filtered.vcf.idx  <br />
 ```
 
 Command:
@@ -133,28 +137,30 @@ FS=A parameter value for FS in GATK. FisherStrand. (default=30.0)
 ```
 
 ### Step11&nbsp; **Filtering using bcftools** <br />
-Tool:&nbsp; bcftool <br />
-Input:&nbsp; merged_SNP_filtered.vcf <br />
-Output:&nbsp; merged_bcf_SNP_filtered.vcf <br />
+Tool :&nbsp; bcftool <br />
+Input :&nbsp; merged_SNP_filtered.vcf <br />
+Output :&nbsp; merged_bcf_SNP_filtered.vcf <br />
 ```
 
 Command:
 bcftools view -f "PASS" merged_SNP_filtered.vcf > merged_bcf_SNP_filtered.vcf 
 ```
 ### Step12&nbsp; **Count number of SNPs per chromosome** <br />
-Input:&nbsp; merged_bcf_SNP_filtered.vcf <br />
-Output:&nbsp; Chromosome_wise_SNP.text <br />
+Input :&nbsp; merged_bcf_SNP_filtered.vcf <br />
+Output :&nbsp; Chromosome_wise_SNP.text <br />
 ```
 Command:
 grep -v "^#" input.vcf | cut -f 1 | sort | uniq -c > Chromosome_wise_SNP.text
 ```
 
 ### Step13&nbsp; **Retrieve common SNPs b/w two vcf files** <br />
-Tool:&nbsp; bcftools <br />
-Input:&nbsp; 1.vcf.gz, 2.vcf.gz <br />
-Output:&nbsp; Common_SNP.vcf <br />
+Tool :&nbsp; bcftools <br />
+Input :&nbsp; 1.vcf.gz, 2.vcf.gz <br />
+Output :&nbsp; Common_SNP.vcf <br />
 ```
 Command:
 bcftools isec -p dir -n=2 1.vcf.gz  2.vcf.gz > Common_SNP.vcf      
 ```
 
+
+***
