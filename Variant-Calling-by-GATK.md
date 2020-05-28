@@ -10,8 +10,8 @@
 
 ## **Main Steps**:
 ### Step1 &nbsp; **Validate Sam or Bam files** <br />
-Tool:&nbsp; Picard <br />
-Input:&nbsp; Sam or Bam file <br />
+Tool   : Picard <br />
+Input  : Sam or Bam file <br />
 Output:&nbsp; Sam or Bam file <br />
 Command:&nbsp; **java -jar /usr/local/bin/picard.jar ValidateSamFile I=Input.sam MODE=SUMMARY**
 
