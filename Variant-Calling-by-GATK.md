@@ -34,6 +34,15 @@ Output:&nbsp; .bam file <br />
 ```
 Command:
 java -jar /usr/local/bin/picard.jar AddOrReplaceReadGroups I=input.bam O=output.bam RGID=4 RGLB=lib1 RGPL=illumina RGPU=unit1 RGSM=20
+
+RGID=Read-Group ID
+RGLB=Read-Group library
+RGPL=Read-Group platform (e.g. ILLUMINA, SOLID)
+RGPU=Read-Group platform unit (eg. run barcode)
+RGSM=Read-Group sample name
+
+
+
 ```
 ###Note:&nbsp; If .bam file without read groups in the header, so I am trying to correct this by using picard tools AddOrReplaceReadGroups.
 
