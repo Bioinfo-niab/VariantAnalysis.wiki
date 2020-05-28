@@ -67,7 +67,7 @@ java -jar /usr/local/bin/picard.jar MarkDuplicates I=input.bam O=marked_duplicat
 Tool:&nbsp; Picard <br />
 Input:&nbsp; marked_duplicates.bam <br />
 Output:&nbsp; marked_duplicates.bai <br />
-````
+```
 Command:
 java "Xmx16G"-jar /usr/local/bin/picard.jar BuildBamIndex I=marked_duplicates.bam
 
