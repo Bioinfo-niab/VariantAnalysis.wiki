@@ -152,8 +152,31 @@ Output :&nbsp; Chromosome_wise_SNP.text <br />
 Command:
 grep -v "^#" input.vcf | cut -f 1 | sort | uniq -c > Chromosome_wise_SNP.text
 ```
+### Step13&nbsp; **Count number of SNPs per Gene** <br />
+Script :&nbsp Python3
+Input :&nbsp merged_bcf_SNP_filtered.vcf and gemone.gff file
+Output :&nbsp ENSBTAG00000009496    15 (No. of SNPs)
+```
+Script:
+#!/usr/bin/python3
+gff = open("genome.gff").read().splitlines()
+vcf = open("merged_bcf_SNP_filtered.vcf").read().splitlines()
 
-### Step13&nbsp; **Retrieve common SNPs b/w two vcf files** <br />
+for gene in gff:
+    nos = 0
+    gchr = gene.split("\t")[0]
+    gstrt = gene.split("\t")[3]
+    gend = gene.split("\t")[4]
+    gname = gene.split("\t")[8].split(";")[0].split(":")[1]
+    for snp in vcf:
+        if not snp.startswith("#"):
+            schr = snp.split("\t")[0]
+            spos = snp.split("\t")[1]
+            if gchr == schr and int(spos) > int(gstrt) and int(spos) < int(gend):
+                nos += 1
+    print(gname+"\t"+str(nos))
+```
+### Step14&nbsp; **Retrieve common SNPs b/w two vcf files** <br />
 Tool :&nbsp; bcftools <br />
 Input :&nbsp; 1.vcf.gz, 2.vcf.gz <br />
 Output :&nbsp; Common_SNP.vcf <br />
