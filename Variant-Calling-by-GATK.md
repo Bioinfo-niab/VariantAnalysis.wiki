@@ -40,9 +40,6 @@ RGLB=Read-Group library
 RGPL=Read-Group platform (e.g. ILLUMINA, SOLID)
 RGPU=Read-Group platform unit (eg. run barcode)
 RGSM=Read-Group sample name
-
-
-
 ```
 ###Note:&nbsp; If .bam file without read groups in the header, so I am trying to correct this by using picard tools AddOrReplaceReadGroups.
 
