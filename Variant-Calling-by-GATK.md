@@ -61,13 +61,16 @@ Output:&nbsp; marked_duplicates.bam, marked_dup_metrics.txt <br />
 ```
 Command:
 java -jar /usr/local/bin/picard.jar MarkDuplicates I=input.bam O=marked_duplicates.bam M=marked_dup_metrics.txt
+
 ```
 ### Step6&nbsp; **BuildBamIndex**  <br /> 
 Tool:&nbsp; Picard <br />
 Input:&nbsp; marked_duplicates.bam <br />
 Output:&nbsp; marked_duplicates.bai <br />
 ````
-Command:java "Xmx16G"-jar /usr/local/bin/picard.jar BuildBamIndex I=marked_duplicates.bam
+Command:
+java "Xmx16G"-jar /usr/local/bin/picard.jar BuildBamIndex I=marked_duplicates.bam
+
 ```
 
 ### Step7&nbsp; **HaplotypeCaller** <br />
