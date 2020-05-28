@@ -57,6 +57,7 @@ samtools faidx ReferenceGenome.fasta
 Tools:&nbsp; GATK4 MarkDuplicates <br />
 Input:&nbsp; .bam file <br />
 Output:&nbsp; marked_duplicates.bam, marked_dup_metrics.txt <br />
+
 ```
 
 Command:
