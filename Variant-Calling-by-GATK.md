@@ -1,4 +1,4 @@
-                                          ** # RNAseq short variant discovery**
+                                          # RNAseq short variant discovery
 ## **Full List of Tools**:
 * hisat2
 * GATK4
@@ -26,7 +26,7 @@ Tool:&nbsp; Picard <br />
 Input:&nbsp; .bam file <br />
 Output:&nbsp; .bam file <br />
 Command:&nbsp; **java -jar /usr/local/bin/picard.jar AddOrReplaceReadGroups I=input.bam O=output.bam RGID=4 RGLB=lib1 RGPL=illumina RGPU=unit1 RGSM=20** <br />
-Note   If.bam file without read groups in the header, so I am trying to correct this by using picard tools AddOrReplaceReadGroups.
+Note:&nbsp; If.bam file without read groups in the header, so I am trying to correct this by using picard tools AddOrReplaceReadGroups.
 
 ### Step4&nbsp; **Prepare a genome fasta file to use as reference** <br />
 Tool:&nbsp; Picard <br />
