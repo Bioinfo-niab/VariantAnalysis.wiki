@@ -76,7 +76,6 @@ Output:&nbsp; marked_duplicates.bai <br />
 ```
 Command:
 java "Xmx16G"-jar /usr/local/bin/picard.jar BuildBamIndex I=marked_duplicates.bam
-
 ```
 
 ### Step7&nbsp; **HaplotypeCaller** <br />
@@ -86,6 +85,9 @@ Output:&nbsp; marked_duplicates.g.vcf.gz, marked_duplicates.g.vcf.gz.tbi  <br />
 ```
 Command:
 gatk --java-options -Xmx64G HaplotypeCaller -R ReferenceGenome.fa -I marked_duplicates.bam -O marked_duplicates.g.vcf.gz -G StandardAnnotation -ERC GVCF -G AS_StandardAnnotation
+
+G=One or more groups of annotations to apply to variant calls
+ERC=Mode for emitting reference confidence scores (For Mutect2, this is a BETA feature)
 ```
 
 ### Step7&nbsp; **Merged multiple samples** <br />
@@ -104,6 +106,7 @@ Output:&nbsp; merged.vcf.gz <br />
 
 Command:
 gatk --java-options -Xmx64g GenotypeGVCFs -R ReferenceGenome.fa -V merged.g.vcf.gz -O merged.vcf.gz
+V=A VCF file containing variants
 ```
 ### Step9&nbsp; **Selectvariants for SNPs selection** <br />
 Tool:&nbsp; GATK4 <br />
@@ -121,7 +124,12 @@ Output:&nbsp; merged_SNP_filtered.vcf, merged_SNP_filtered.vcf.idx  <br />
 ```
 
 Command:
-gatk --java-options -Xmx16g VariantFiltration -V merged_SNPs.vcf.gz -filter "MQ >40.0" --filter-name "MQ40" -filter "QUAL >30.0" --filter-name "QUAL30" -filter "DP >=30" --filter-name "DP100" -filter "FS <40.0" --filter-name "FS40" -O  merged_SNP_filtered.vcf
+gatk --java-options -Xmx16g VariantFiltration -V merged_SNPs.vcf.gz -filter "MQ >40.0" --filter-name "MQ40" -filter "QUAL >30.0" --filter-name "QUAL30" -filter "DP >=100" --filter-name "DP100" -filter "FS <40.0" --filter-name "FS40" -O  merged_SNP_filtered.vcf
+V=A VCF file containing variants
+MQ=RMSMappingQuality (MQ) 40.0
+QUAL=A parameter value for QUAL in GATK. Low quality. (default=50)
+DP=A parameter value for DP in GATK. Low depth. (default=5)
+FS=A parameter value for FS in GATK. FisherStrand. (default=30.0)
 ```
 
 ### Step11&nbsp; **Filtering using bcftools** <br />
@@ -137,7 +145,6 @@ bcftools view -f "PASS" merged_SNP_filtered.vcf > merged_bcf_SNP_filtered.vcf
 Input:&nbsp; merged_bcf_SNP_filtered.vcf <br />
 Output:&nbsp; Chromosome_wise_SNP.text <br />
 ```
-
 Command:
 grep -v "^#" input.vcf | cut -f 1 | sort | uniq -c > Chromosome_wise_SNP.text
 ```
