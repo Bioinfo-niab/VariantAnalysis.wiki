@@ -10,9 +10,9 @@
 
 ## **Main Steps**:
 ### Step1   **Validate Sam or Bam files** <br />
-Tool   Picard
-Input   Sam or Bam file
-Output  Sam or Bam file
+Tool   Picard <br />
+Input   Sam or Bam file <br />
+Output  Sam or Bam file <br />
 Command **java -jar /usr/local/bin/picard.jar ValidateSamFile I=Input.sam MODE=SUMMARY**
 
 ###** Step2**   **Alignment – Map to Reference**
