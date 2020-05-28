@@ -184,6 +184,15 @@ Output :&nbsp; Common_SNP.vcf <br />
 Command:
 bcftools isec -p dir -n=2 1.vcf.gz  2.vcf.gz > Common_SNP.vcf      
 ```
+### Step15&nbsp; **Retrieve Unique SNPs b/w multiple vcf files** <br />
+Tool :&nbsp bcftools <br />
+Input :&nbsp 1.vcf 2.vcf 3.vcf <br />
+Output :&nbsp Unique_SNPs.vcf <br />
+```
+Command:
+bcftools isec -C 1.vcf 2.vcf 3.vcf > 1.unique.vcf 
+Note- Rather than finding the intersection and filtering it out, I think you could do the filtering in one step with bcftools isec -C 1.vcf 2.vcf 3.vcf > 1.unique.vcf, and repeat that for the other.
+```
 
 
 ***
