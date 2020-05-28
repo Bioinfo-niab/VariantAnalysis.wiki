@@ -58,6 +58,7 @@ Tools:&nbsp; GATK4 MarkDuplicates <br />
 Input:&nbsp; .bam file <br />
 Output:&nbsp; marked_duplicates.bam, marked_dup_metrics.txt <br />
 ```
+
 Command:
 java -jar /usr/local/bin/picard.jar MarkDuplicates I=input.bam O=marked_duplicates.bam M=marked_dup_metrics.txt
 ```
@@ -77,11 +78,13 @@ Output:&nbsp; marked_duplicates.g.vcf.gz, marked_duplicates.g.vcf.gz.tbi  <br />
 Command:
 gatk --java-options -Xmx64G HaplotypeCaller -R ReferenceGenome.fa -I marked_duplicates.bam -O marked_duplicates.g.vcf.gz -G StandardAnnotation -ERC GVCF -G AS_StandardAnnotation
 ```
+
 ### Step7&nbsp; **Merged multiple samples** <br />
 Tool:&nbsp; GATK4 <br />
 Input:&nbsp; marked_duplicates.g.vcf.gz, ReferenceGenome.fa <br />
 Output:&nbsp; merged.g.vcf.gz, merged.g.vcf.gz.tbi  <br />
 ```
+
 Command:
 gatk CombineGVCFs -R ReferenceGenome.fa  --variant marked_duplicates.g.vcf.gz --variant marked_duplicates.g.vcf.gz -O merged.g.vcf.gz
 ```
@@ -89,6 +92,7 @@ gatk CombineGVCFs -R ReferenceGenome.fa  --variant marked_duplicates.g.vcf.gz --
 Input:&nbsp; ReferenceGenome.fa, merged.g.vcf.gz<br />
 Output:&nbsp; merged.vcf.gz <br />
 ```
+
 Command:
 gatk --java-options -Xmx64g GenotypeGVCFs -R ReferenceGenome.fa -V merged.g.vcf.gz -O merged.vcf.gz
 ```
@@ -97,6 +101,7 @@ Tool:&nbsp; GATK4 <br />
 Input:&nbsp; merged.vcf.gz <br />
 Output:&nbsp; merged_SNPs.vcf.gz, merged_SNPs.vcf.gz.idx <br />
 ```
+
 Command:
 gatk --java-options -Xmx16g SelectVariants -V merged.vcf.gz  -select-type SNP -O merged_SNPs.vcf.gz
 ```
@@ -105,6 +110,7 @@ Tool:&nbsp; GATK4 <br />
 Input:&nbsp; merged_SNPs.vcf.gz  <br />
 Output:&nbsp; merged_SNP_filtered.vcf, merged_SNP_filtered.vcf.idx  <br />
 ```
+
 Command:
 gatk --java-options -Xmx16g VariantFiltration -V merged_SNPs.vcf.gz -filter "MQ >40.0" --filter-name "MQ40" -filter "QUAL >30.0" --filter-name "QUAL30" -filter "DP >=30" --filter-name "DP100" -filter "FS <40.0" --filter-name "FS40" -O  merged_SNP_filtered.vcf
 ```
@@ -114,6 +120,7 @@ Tool:&nbsp; bcftool <br />
 Input:&nbsp; merged_SNP_filtered.vcf <br />
 Output:&nbsp; merged_bcf_SNP_filtered.vcf <br />
 ```
+
 Command:
 bcftools view -f "PASS" merged_SNP_filtered.vcf > merged_bcf_SNP_filtered.vcf 
 ```
@@ -121,9 +128,11 @@ bcftools view -f "PASS" merged_SNP_filtered.vcf > merged_bcf_SNP_filtered.vcf
 Input:&nbsp; merged_bcf_SNP_filtered.vcf <br />
 Output:&nbsp; Chromosome_wise_SNP.text <br />
 ```
+
 Command:
 grep -v "^#" input.vcf | cut -f 1 | sort | uniq -c > Chromosome_wise_SNP.text
 ```
+
 ### Step13&nbsp; **Retrieve common SNPs b/w two vcf files** <br />
 Tool:&nbsp; bcftools <br />
 Input:&nbsp; 1.vcf.gz, 2.vcf.gz <br />
