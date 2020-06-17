@@ -233,7 +233,7 @@ bcftools view -H -i'GRCH37_38_REF_STRING_MATCH=1' ALL.chr7_GRCh38.genotypes.2017
 #And the contrary by doing:
 bcftools view -H -i'GRCH37_38_REF_STRING_MATCH=0' ALL.chr7_GRCh38.genotypes.20170504.ensembl.vcf.NA12878.biallelic.nonvariants.nonvalid.snps.vcf.gz |less
 /
-```
+
 #####
 ## vcf to bcf
 bcftools convert -o milk_gene_snps_filtered_12_sahiwal -O u milk_gene_snps_filtered_12_sahiwal.vcf
@@ -241,3 +241,4 @@ bcftools convert -o milk_gene_snps_filtered_12_sahiwal -O u milk_gene_snps_filte
 ## Bialleleic and 1% missing
 bcftools view milk_gene_snps_filtered_12_sahiwal.bcf -m2 -M2 -v snps -i 'F_MISSING<0.05' -o BiAllelicSNPs_NOMissing.bcf -O u
 bcftools view milk_gene_snps_filtered_12_sahiwal.bcf --max-alleles 2 --exclude-types indels -o BiAllelicSNPs.bcf -O u
+```
